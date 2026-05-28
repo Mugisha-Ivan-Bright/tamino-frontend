@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --p0: #39ff6e;
+  --p1: #22d44e;
+  --p2: #17a83c;
+  --p3: #0e7a2a;
+  --p4: #095219;
+  --p5: #052e0e;
+  --p6: #021806;
+  --bg: #050905;
+  --bg1: #080d08;
+  --bg2: #0b100b;
+  --bg3: #0e140e;
+  --bg4: #121812;
+  --bg5: #161d16;
+  --dim: #2a5c38;
+  --dimmer: #1a3824;
+  --faint: #0d1e10;
+  --amber: #e8a020;
+  --amber-dim: #5c3a00;
+  --red: #e03030;
+  --red-dim: #4a0808;
+  --cyan: #20d4e8;
+  --cyan-dim: #004455;
+  --white: #b8d4b8;
+  --border: #0f1f0f;
+  --border2: #162616;
+  --border3: #1e321e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--white);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.13) 2px,
+    rgba(0, 0, 0, 0.13) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 0.97; }
+  94% { opacity: 0.93; }
+  96% { opacity: 0.98; }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glitch {
+  0%   { transform: translate(0); }
+  20%  { transform: translate(-2px, 1px); clip-path: inset(20% 0 30% 0); }
+  40%  { transform: translate(2px, -1px); clip-path: inset(60% 0 5% 0); }
+  60%  { transform: translate(0); }
+  100% { transform: translate(0); }
+}
+
+::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--p5);
+}
+
+::selection {
+  background: var(--p4);
+  color: var(--p0);
+}
+
+.flicker-container {
+  animation: flicker 8s infinite;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+}

@@ -1,0 +1,40 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      colors: {
+        bg: '#050905',
+        bg1: '#080d08',
+        bg2: '#0b100b',
+        bg3: '#0e140e',
+        bg4: '#121812',
+        bg5: '#161d16',
+        p0: '#39ff6e',
+        p1: '#22d44e',
+        p2: '#17a83c',
+        p3: '#0e7a2a',
+        p4: '#095219',
+        p5: '#052e0e',
+        p6: '#021806',
+        dim: '#2a5c38',
+        dimmer: '#1a3824',
+        faint: '#0d1e10',
+        amber: '#e8a020',
+        'amber-dim': '#5c3a00',
+        red: '#e03030',
+        'red-dim': '#4a0808',
+        cyan: '#20d4e8',
+        'cyan-dim': '#004455',
+        white: '#b8d4b8',
+        border: '#0f1f0f',
+        border2: '#162616',
+        border3: '#1e321e',
+      },
+    },
+  },
+  plugins: [],
+}
